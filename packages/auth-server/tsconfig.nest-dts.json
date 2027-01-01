@@ -1,0 +1,12 @@
+{
+  // Nest 入口含装饰器，tsup 的 dts 打包无法解析：改由 tsc 生成到临时目录，再由 scripts/nest-dts.mjs 取出 nest/index.d.ts 并派生 .d.cts
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "emitDeclarationOnly": true,
+    "declaration": true,
+    "declarationMap": false,
+    "outDir": "dist/.nest-dts",
+    "rootDir": "src"
+  },
+  "include": ["src/nest/index.ts"]
+}

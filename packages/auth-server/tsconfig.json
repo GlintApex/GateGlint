@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.base.json",
+  // Nest 适配器使用旧式装饰器；emitDecoratorMetadata 同时让 tsup 改用 @swc/core 编译以输出装饰器元数据
+  "compilerOptions": { "outDir": "dist", "rootDir": "src", "experimentalDecorators": true, "emitDecoratorMetadata": true },
+  "include": ["src"]
+}

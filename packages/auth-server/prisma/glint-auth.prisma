@@ -1,0 +1,27 @@
+// 由 @glintapex/auth-server 使用：复制进 App 的 schema.prisma。
+// userId / orgId 的类型与 App 自己的 User.id / Org.id 一致（如为 @db.Uuid 请同步加上）。
+
+model AppSession {
+  id        String   @id // sha256(cookie token)
+  userId    String
+  issuer    String
+  gateSid   String?
+  expiresAt DateTime
+  // 可选：登录时的 ID Token，登出时作为 id_token_hint（Gate 不再弹确认页）；仅在 prismaSessionStore(…, { idToken: true }) 时使用
+  idToken   String?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([issuer, gateSid])
+  @@map("glint_app_sessions")
+}
+
+model GlintOrgAccess {
+  userId String
+  orgId  String
+  // 可选：该用户在组织中的 Gate 角色（owner/admin/member）；仅在 prismaAccessStore(…, { roles: true }) 时使用
+  role   String?
+
+  @@id([userId, orgId])
+  @@map("glint_org_access")
+}

@@ -1,0 +1,26 @@
+diff --git a/es/SelectInput/Input.js b/es/SelectInput/Input.js
+index 6a2a2991d354e6b121628a16bed1546cbb024bed..ea5a7ded75843498f30e1dc824d2f760ed5ceac1 100644
+--- a/es/SelectInput/Input.js
++++ b/es/SelectInput/Input.js
+@@ -159,7 +159,7 @@ const Input = /*#__PURE__*/React.forwardRef((props, ref) => {
+       '--select-input-width': widthCssVar
+     },
+     autoFocus,
+-    autoComplete: autoComplete || 'new-password',
++    autoComplete: autoComplete || 'off',
+     className: inputCls,
+     disabled,
+     value: value || '',
+diff --git a/lib/SelectInput/Input.js b/lib/SelectInput/Input.js
+index 3436139767361fd9564751d95dded023cb369318..6d58c0cb34e228c96b8f2b73631591d03a222e62 100644
+--- a/lib/SelectInput/Input.js
++++ b/lib/SelectInput/Input.js
+@@ -168,7 +168,7 @@ const Input = /*#__PURE__*/React.forwardRef((props, ref) => {
+       '--select-input-width': widthCssVar
+     },
+     autoFocus,
+-    autoComplete: autoComplete || 'new-password',
++    autoComplete: autoComplete || 'off',
+     className: inputCls,
+     disabled,
+     value: value || '',

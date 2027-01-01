@@ -1,0 +1,159 @@
+{
+  "name": "@glintapex/auth-server",
+  "version": "0.14.1",
+  "description": "Server-side OpenID Connect sign-in for Fastify and NestJS apps, built for GateGlint and compatible with any standard OIDC provider",
+  "keywords": [
+    "oidc",
+    "openid-connect",
+    "authentication",
+    "sso",
+    "fastify",
+    "nestjs",
+    "prisma",
+    "glint"
+  ],
+  "homepage": "https://github.com/GlintApex/GateGlint/tree/main/packages/auth-server#readme",
+  "bugs": {
+    "url": "https://github.com/GlintApex/GateGlint/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GlintApex/GateGlint.git",
+    "directory": "packages/auth-server"
+  },
+  "author": "GlintApex",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./fastify": {
+      "import": {
+        "types": "./dist/fastify/index.d.ts",
+        "default": "./dist/fastify/index.js"
+      },
+      "require": {
+        "types": "./dist/fastify/index.d.cts",
+        "default": "./dist/fastify/index.cjs"
+      }
+    },
+    "./nest": {
+      "import": {
+        "types": "./dist/nest/index.d.ts",
+        "default": "./dist/nest/index.js"
+      },
+      "require": {
+        "types": "./dist/nest/index.d.cts",
+        "default": "./dist/nest/index.cjs"
+      }
+    },
+    "./prisma": {
+      "import": {
+        "types": "./dist/prisma/index.d.ts",
+        "default": "./dist/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/prisma/index.d.cts",
+        "default": "./dist/prisma/index.cjs"
+      }
+    },
+    "./testing": {
+      "import": {
+        "types": "./dist/testing/index.d.ts",
+        "default": "./dist/testing/index.js"
+      },
+      "require": {
+        "types": "./dist/testing/index.d.cts",
+        "default": "./dist/testing/index.cjs"
+      }
+    },
+    "./prisma/glint-auth.prisma": "./prisma/glint-auth.prisma",
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "fastify": [
+        "./dist/fastify/index.d.cts"
+      ],
+      "nest": [
+        "./dist/nest/index.d.cts"
+      ],
+      "prisma": [
+        "./dist/prisma/index.d.cts"
+      ],
+      "testing": [
+        "./dist/testing/index.d.cts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "prisma",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "pnpm --filter @glintapex/contracts build && node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsup && tsc -p tsconfig.nest-dts.json && node scripts/nest-dts.mjs && node scripts/third-party-licenses.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm --filter @glintapex/contracts build && vitest run",
+    "prepack": "node ../../scripts/copy-license.mjs"
+  },
+  "dependencies": {
+    "@glintapex/contracts": "workspace:^",
+    "jose": "^6.3.1",
+    "openid-client": "^6.9.1"
+  },
+  "peerDependencies": {
+    "@nestjs/common": ">=10 <13",
+    "fastify": "^5.0.0",
+    "fastify-plugin": "^5.0.0",
+    "oidc-provider": "^9.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@nestjs/common": {
+      "optional": true
+    },
+    "fastify": {
+      "optional": true
+    },
+    "fastify-plugin": {
+      "optional": true
+    },
+    "oidc-provider": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "@nestjs/testing": "^11.2.12",
+    "@swc/core": "^1.16.30",
+    "@types/oidc-provider": "^9.16.1",
+    "@types/supertest": "^6.0.0",
+    "fastify": "^5.12.9",
+    "fastify-plugin": "^5.1.0",
+    "oidc-provider": "^9.16.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.0",
+    "supertest": "^7.3.2",
+    "tsup": "^8.5.0"
+  }
+}

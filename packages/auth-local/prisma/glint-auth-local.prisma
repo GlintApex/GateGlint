@@ -1,0 +1,60 @@
+// Used by @glintapex/auth-local: copy these models into your app's schema.prisma, next to the ones from
+// @glintapex/auth-server/prisma/glint-auth.prisma. All tables are new; no existing table changes.
+// userId must have the same type as your User.id (add @db.Uuid if it does).
+//
+// Later features (for example two-step verification) get their own tables keyed by GlintLocalAccount.id,
+// so these models will not need to change.
+
+model GlintLocalAccount {
+  id                String    @id // = User.sub, with User.issuer = "urn:glint:local"
+  userId            String    @unique
+  email             String    @unique // trimmed and lower-cased
+  name              String
+  role              String // admin | member
+  passwordHash      String // argon2id
+  passwordChangedAt DateTime
+  lastLoginAt       DateTime?
+  disabledAt        DateTime?
+  createdAt         DateTime  @default(now())
+
+  @@map("glint_local_accounts")
+}
+
+// Invitation, password reset and setup codes. Only sha256(code) is stored.
+model GlintLocalCode {
+  id        String    @id
+  kind      String // invite | reset | setup
+  codeHash  String    @unique
+  accountId String? // reset: whose password
+  email     String? // invite: who is invited
+  role      String? // invite: role to grant
+  createdBy String? // account id of the administrator; null when created on the command line
+  expiresAt DateTime
+  usedAt    DateTime?
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([kind, email])
+  @@index([accountId])
+  @@index([createdBy])
+  @@map("glint_local_codes")
+}
+
+// Sign-in throttling. Keys contain hashes, never an email or IP address in clear text.
+model GlintLocalThrottle {
+  key           String    @id
+  failures      Int
+  lastFailureAt DateTime
+  blockedUntil  DateTime?
+
+  @@map("glint_local_throttles")
+}
+
+// Networks an account has signed in from before. They are exempt from the account-wide limit,
+// so an attacker elsewhere cannot keep the owner locked out.
+model GlintLocalKnownSource {
+  id         String   @id // sha256(email, network)
+  lastSeenAt DateTime
+
+  @@map("glint_local_known_sources")
+}

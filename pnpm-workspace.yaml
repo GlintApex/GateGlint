@@ -1,0 +1,4 @@
+packages:
+  - "packages/*"
+# Package builds rebuild their workspace dependencies first, so running them in parallel would race on the same dist folder.
+workspaceConcurrency: 1

@@ -1,0 +1,74 @@
+{
+  "name": "@glintapex/contracts",
+  "version": "0.14.1",
+  "description": "Shared types, schemas and helpers for GateGlint, a self-hosted OpenID Connect identity provider",
+  "keywords": [
+    "oidc",
+    "openid-connect",
+    "identity",
+    "schemas",
+    "webhooks",
+    "glint"
+  ],
+  "homepage": "https://github.com/GlintApex/GateGlint/tree/main/packages/contracts#readme",
+  "bugs": {
+    "url": "https://github.com/GlintApex/GateGlint/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GlintApex/GateGlint.git",
+    "directory": "packages/contracts"
+  },
+  "author": "GlintApex",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./disposable": {
+      "import": {
+        "types": "./dist/disposable.d.ts",
+        "default": "./dist/disposable.js"
+      },
+      "require": {
+        "types": "./dist/disposable.d.cts",
+        "default": "./dist/disposable.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepack": "node ../../scripts/copy-license.mjs",
+    "refresh-disposable": "node scripts/refresh-disposable-domains.mjs"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.0"
+  }
+}

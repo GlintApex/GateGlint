@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+*.log
+*.tgz
+.DS_Store
+.env
+.env.*
+.npmrc
+# Copied from the repository root when a package is packed
+packages/*/LICENSE
+packages/*/NOTICE
