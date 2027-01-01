@@ -1,5 +1,7 @@
 # GateGlint packages
 
+[![CI](https://github.com/GlintApex/GateGlint/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/GlintApex/GateGlint/actions/workflows/ci.yml)
+
 Sign-in, user interface and documentation packages from GateGlint, for apps built with Node.js and React.
 
 GateGlint is a self-hosted OpenID Connect identity provider. **The Gate server itself is not public yet.** This repository has only the six npm packages below. You can use them without Gate: `@glintapex/auth-server` works with any standard OpenID Connect provider, and `@glintapex/auth-local` needs no provider at all.
@@ -76,13 +78,13 @@ To connect a real app, continue with the README of [`auth-server`](./packages/au
 You need Node.js 22 or 24 and pnpm 10. The tests of `@glintapex/ui` do not pass on Node.js 25 and later yet, because its built-in `localStorage` conflicts with the test environment. All dependencies come from the public npm registry.
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm build
 pnpm typecheck
 pnpm test
 ```
 
-Run `pnpm build` before the other two commands, because the packages use each other's build output.
+Run `pnpm build` before the other two commands, because the packages use each other's build output. [CI](./.github/workflows/ci.yml) runs the same four commands on Node.js 22 and 24 for every pull request.
 
 Code comments and some test names are in Chinese. Every package has an English README.
 

@@ -14,11 +14,13 @@ This means that pull requests are not merged here directly. If a maintainer acce
 2. Run the checks:
 
    ```bash
-   pnpm install
+   pnpm install --frozen-lockfile
    pnpm build
    pnpm typecheck
    pnpm test
    ```
+
+   CI runs the same commands on your pull request with Node.js 22 and 24.
 
 3. Add or update tests for the behavior you change.
 4. Do not change version numbers or changelogs. Maintainers do that when they release.
